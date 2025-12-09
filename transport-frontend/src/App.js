@@ -9,25 +9,7 @@ import Trips from "./pages/Trips";
 import Expenses from "./pages/Expenses";
 
 function App() {
-  // Initialize all arrays to prevent undefined errors
-  const [vehicles, setVehicles] = useState([
-    { id: 1, numberPlate: "ABC-123", model: "Toyota Hiace", capacity: 14 },
-    { id: 2, numberPlate: "XYZ-456", model: "Suzuki Van", capacity: 7 }
-  ]);
-
-  const [drivers, setDrivers] = useState([
-    { id: 1, name: "Ali Khan", phone: "03001234567", licenseNo: "L-123" }
-  ]);
-
-  const [trips, setTrips] = useState([
-    { id: 1, vehicle: "ABC-123", driver: "Ali Khan", date: "2025-12-01", route: "City A to City B" }
-  ]);
-
-  const [expenses, setExpenses] = useState([
-    { id: 1, title: "Fuel", amount: 5000, date: "2025-12-01" }
-  ]);
-
-  return (
+   return (
     <Router>
       <Navbar />
       <div style={{ display: "flex", marginTop: "60px" }}>

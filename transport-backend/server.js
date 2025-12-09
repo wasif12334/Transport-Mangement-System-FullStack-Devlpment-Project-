@@ -10,131 +10,131 @@ app.use(bodyParser.json());
 // ------------------- MySQL Connection -------------------
 const db = mysql.createConnection({
   host: "localhost",
-  user: "root",       // your MySQL username
-  password: "",       // your MySQL password
+  user: "root",       
+  password: "wasif123",
   database: "transport_db"
 });
 
 db.connect(err => {
   if (err) throw err;
-  console.log("Connected to MySQL database");
+  console.log("MySQL Connected...");
 });
 
-// ------------------- Vehicles Routes -------------------
-// GET all vehicles
-app.get("/vehicles", (req, res) => {
-  db.query("SELECT * FROM vehicles", (err, results) => {
-    if (err) return res.status(500).send(err);
-    res.json(results);
-  });
-});
-
-// POST new vehicle
-app.post("/vehicles", (req, res) => {
-  const { numberPlate, model, capacity } = req.body;
-  db.query(
-    "INSERT INTO vehicles (numberPlate, model, capacity) VALUES (?, ?, ?)",
-    [numberPlate, model, capacity],
-    (err, result) => {
-      if (err) return res.status(500).send(err);
-      res.json({ id: result.insertId, numberPlate, model, capacity });
-    }
-  );
-});
-
-// DELETE vehicle
-app.delete("/vehicles/:id", (req, res) => {
-  const id = req.params.id;
-  db.query("DELETE FROM vehicles WHERE id = ?", [id], (err, result) => {
-    if (err) return res.status(500).send(err);
-    res.json({ message: "Vehicle deleted" });
-  });
-});
-
-// ------------------- Drivers Routes -------------------
-app.get("/drivers", (req, res) => {
+// ------------------- CRUD for Drivers -------------------
+app.get("/api/drivers", (req, res) => {
   db.query("SELECT * FROM drivers", (err, results) => {
     if (err) return res.status(500).send(err);
     res.json(results);
   });
 });
 
-app.post("/drivers", (req, res) => {
-  const { name, phone, licenseNo } = req.body;
-  db.query(
-    "INSERT INTO drivers (name, phone, licenseNo) VALUES (?, ?, ?)",
-    [name, phone, licenseNo],
-    (err, result) => {
-      if (err) return res.status(500).send(err);
-      res.json({ id: result.insertId, name, phone, licenseNo });
-    }
-  );
+app.post("/api/drivers", (req, res) => {
+  db.query("INSERT INTO drivers SET ?", req.body, (err, result) => {
+    if (err) return res.status(500).send(err);
+    res.json({ message: "Driver added", id: result.insertId });
+  });
 });
 
-app.delete("/drivers/:id", (req, res) => {
-  const id = req.params.id;
-  db.query("DELETE FROM drivers WHERE id = ?", [id], (err, result) => {
+app.put("/api/drivers/:id", (req, res) => {
+  db.query("UPDATE drivers SET ? WHERE id = ?", [req.body, req.params.id], err => {
+    if (err) return res.status(500).send(err);
+    res.json({ message: "Driver updated" });
+  });
+});
+
+app.delete("/api/drivers/:id", (req, res) => {
+  db.query("DELETE FROM drivers WHERE id = ?", [req.params.id], err => {
     if (err) return res.status(500).send(err);
     res.json({ message: "Driver deleted" });
   });
 });
 
-// ------------------- Trips Routes -------------------
-app.get("/trips", (req, res) => {
+// ------------------- CRUD for Vehicles -------------------
+app.get("/api/vehicles", (req, res) => {
+  db.query("SELECT * FROM vehicles", (err, results) => {
+    if (err) return res.status(500).send(err);
+    res.json(results);
+  });
+});
+
+app.post("/api/vehicles", (req, res) => {
+  db.query("INSERT INTO vehicles SET ?", req.body, (err, result) => {
+    if (err) return res.status(500).send(err);
+    res.json({ message: "Vehicle added", id: result.insertId });
+  });
+});
+
+app.put("/api/vehicles/:id", (req, res) => {
+  db.query("UPDATE vehicles SET ? WHERE id = ?", [req.body, req.params.id], err => {
+    if (err) return res.status(500).send(err);
+    res.json({ message: "Vehicle updated" });
+  });
+});
+
+app.delete("/api/vehicles/:id", (req, res) => {
+  db.query("DELETE FROM vehicles WHERE id = ?", [req.params.id], err => {
+    if (err) return res.status(500).send(err);
+    res.json({ message: "Vehicle deleted" });
+  });
+});
+
+// ------------------- CRUD for Trips -------------------
+app.get("/api/trips", (req, res) => {
   db.query("SELECT * FROM trips", (err, results) => {
     if (err) return res.status(500).send(err);
     res.json(results);
   });
 });
 
-app.post("/trips", (req, res) => {
-  const { vehicle, driver, date, route } = req.body;
-  db.query(
-    "INSERT INTO trips (vehicle, driver, date, route) VALUES (?, ?, ?, ?)",
-    [vehicle, driver, date, route],
-    (err, result) => {
-      if (err) return res.status(500).send(err);
-      res.json({ id: result.insertId, vehicle, driver, date, route });
-    }
-  );
+app.post("/api/trips", (req, res) => {
+  db.query("INSERT INTO trips SET ?", req.body, (err, result) => {
+    if (err) return res.status(500).send(err);
+    res.json({ message: "Trip added", id: result.insertId });
+  });
 });
 
-app.delete("/trips/:id", (req, res) => {
-  const id = req.params.id;
-  db.query("DELETE FROM trips WHERE id = ?", [id], (err, result) => {
+app.put("/api/trips/:id", (req, res) => {
+  db.query("UPDATE trips SET ? WHERE id = ?", [req.body, req.params.id], err => {
+    if (err) return res.status(500).send(err);
+    res.json({ message: "Trip updated" });
+  });
+});
+
+app.delete("/api/trips/:id", (req, res) => {
+  db.query("DELETE FROM trips WHERE id = ?", [req.params.id], err => {
     if (err) return res.status(500).send(err);
     res.json({ message: "Trip deleted" });
   });
 });
 
-// ------------------- Expenses Routes -------------------
-app.get("/expenses", (req, res) => {
+// ------------------- CRUD for Expenses -------------------
+app.get("/api/expenses", (req, res) => {
   db.query("SELECT * FROM expenses", (err, results) => {
     if (err) return res.status(500).send(err);
     res.json(results);
   });
 });
 
-app.post("/expenses", (req, res) => {
-  const { title, amount, date } = req.body;
-  db.query(
-    "INSERT INTO expenses (title, amount, date) VALUES (?, ?, ?)",
-    [title, amount, date],
-    (err, result) => {
-      if (err) return res.status(500).send(err);
-      res.json({ id: result.insertId, title, amount, date });
-    }
-  );
+app.post("/api/expenses", (req, res) => {
+  db.query("INSERT INTO expenses SET ?", req.body, (err, result) => {
+    if (err) return res.status(500).send(err);
+    res.json({ message: "Expense added", id: result.insertId });
+  });
 });
 
-app.delete("/expenses/:id", (req, res) => {
-  const id = req.params.id;
-  db.query("DELETE FROM expenses WHERE id = ?", [id], (err, result) => {
+app.put("/api/expenses/:id", (req, res) => {
+  db.query("UPDATE expenses SET ? WHERE id = ?", [req.body, req.params.id], err => {
+    if (err) return res.status(500).send(err);
+    res.json({ message: "Expense updated" });
+  });
+});
+
+app.delete("/api/expenses/:id", (req, res) => {
+  db.query("DELETE FROM expenses WHERE id = ?", [req.params.id], err => {
     if (err) return res.status(500).send(err);
     res.json({ message: "Expense deleted" });
   });
 });
 
 // ------------------- Start Server -------------------
-const PORT = 5000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+app.listen(5000, () => console.log("Server running on port 5000"));
